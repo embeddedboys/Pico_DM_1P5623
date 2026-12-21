@@ -1,0 +1,32 @@
+:root {
+	--sl-color-accent-low: #173d28;
+	--sl-color-accent: #43a06a;
+	--sl-color-accent-high: #8fd6b0;
+	--sl-color-text-invert: #10281a;
+	--eb-button-hover: var(--sl-color-accent-high);
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #e8f3ec;
+	--sl-color-accent: #2e8555;
+	--sl-color-accent-high: #1c5236;
+	--sl-color-text-accent: #236b44;
+	--sl-color-text-invert: #fff;
+	--eb-button-hover: var(--sl-color-text-accent);
+}
+
+.site-title {
+	font-weight: 700;
+}
+
+.sl-link-button.primary {
+	background-color: var(--sl-color-accent);
+	border-color: var(--sl-color-accent);
+	color: var(--sl-color-text-invert);
+}
+
+.sl-link-button.primary:hover {
+	background-color: var(--eb-button-hover);
+	border-color: var(--eb-button-hover);
+	color: var(--sl-color-text-invert);
+}

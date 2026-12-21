@@ -4,11 +4,15 @@ import starlight from '@astrojs/starlight';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://embeddedboys.github.io',
-	base: process.env.GITHUB_ACTIONS ? '/Pico_DM_1P5623' : undefined,
+	site: 'https://docs.embeddedboys.com',
+	base: '/Pico_DM_1P5623',
 	integrations: [
 		starlight({
 			title: 'Pico DM 1P5623',
+			logo: { src: './src/assets/embeddedboys-icon.png' },
+			favicon: '/embeddedboys-icon.png',
+			customCss: ['./src/styles/theme.css'],
+			head: [{ tag: 'meta', attrs: { name: 'theme-color', content: '#2e8555' } }],
 			defaultLocale: 'root',
 			locales: {
 				root: {
