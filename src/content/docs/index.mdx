@@ -1,49 +1,40 @@
 ---
 title: Pico DM 1P5623
-description: 基于树莓派Pico的LVGL开发/评估板
+description: 适用于树莓派 Pico 的 480 × 320 显示扩展板。查看硬件规格、搭建开发环境并选择 LVGL 示例工程。
 template: splash
 hero:
-  tagline: 基于树莓派Pico的LVGL开发/评估板
+  tagline: 用树莓派 Pico 驱动 480 × 320 LCD，从点亮屏幕开始开发 LVGL 界面。
   actions:
     - text: 快速上手
       link: get-started/introduction/
       icon: right-arrow
+    - text: 查看示例
+      link: get-started/select-project/
+      variant: secondary
     - text: GitHub
       link: https://github.com/embeddedboys/Pico_DM_1P5623
       icon: external
       variant: minimal
   image:
-    alt: Pico DM 1P5623 开发板实物图
-    file: /src/assets/product-photo.webp
+    alt: 1P5623 显示模块示意图，屏幕上展示 LVGL 界面
+    file: /src/assets/display-illustration.svg
 ---
 
-import { Card, CardGrid } from "@astrojs/starlight/components";
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import ProductSpecs from '../../components/ProductSpecs.astro';
+
+<ProductSpecs locale="zh" />
+
+## 从这里开始
+
+<CardGrid>
+  <LinkCard title="准备器材与环境" href="get-started/preparation/" description="确认所需硬件，在 Ubuntu 或 Debian 上安装工具链和 Pico SDK。" />
+  <LinkCard title="选择示例工程" href="get-started/select-project/" description="从 LCD 驱动模板开始，或找一个 LVGL 示例作为起点。" />
+  <LinkCard title="LCD 驱动模板" href="https://github.com/embeddedboys/pico_dm_1p5623_template" description="查看基于 Pico C SDK 的屏幕初始化和刷新代码。" />
+  <LinkCard title="硬件介绍" href="get-started/introduction/" description="查阅显示模块与 RP2040 规格，确认核心板配置。" />
+</CardGrid>
 
 ## 特性
 
-<CardGrid stagger>
-  <Card title="RP2040 Raspberry Pi Pico" icon="pencil">
-    双核 ARM Cortex M0+ 处理器
-  </Card>
-  <Card title="420MHz 超频" icon="pencil">
-    强劲的性能表现
-  </Card>
-  <Card title="PIO LCD 驱动" icon="pencil">
-    灵活的显示驱动方案
-  </Card>
-  <Card title="电阻/电容触摸屏" icon="pencil">
-    多种触控选项
-  </Card>
-  <Card title="LVGL 嵌入式 GUI 库" icon="pencil">
-    丰富的图形界面组件
-  </Card>
-  <Card title="开源硬件/软件" icon="pencil">
-    完全开放的设计
-  </Card>
-  <Card title="FreeRTOS SMP 双核 LVGL" icon="pencil">
-    实时操作系统支持
-  </Card>
-  <Card title="完整的开发者文档" icon="pencil">
-    详尽的开发指南
-  </Card>
-</CardGrid>
+- **显示驱动：** 通过 Pico 的 PIO 驱动 8080 并行 LCD。基础模板提供屏幕初始化和刷新接口，便于移植图形库。
+- **核心板单独准备：** 默认配置不含树莓派 Pico，购买或使用前请确认核心板与配件。

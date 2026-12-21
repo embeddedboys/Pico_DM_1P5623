@@ -1,49 +1,40 @@
 ---
 title: Pico DM 1P5623
-description: LVGL Development/Evaluation Board based on Raspberry Pi Pico
+description: A 480 × 320 display add-on for Raspberry Pi Pico. Check hardware specifications, set up the SDK, and find an LVGL example.
 template: splash
 hero:
-  tagline: LVGL Development/Evaluation Board based on Raspberry Pi Pico
+  tagline: Drive a 480 × 320 LCD with Raspberry Pi Pico and build an embedded GUI with LVGL.
   actions:
     - text: Get Started
       link: get-started/introduction/
       icon: right-arrow
+    - text: Explore Examples
+      link: get-started/select-project/
+      variant: secondary
     - text: GitHub
       link: https://github.com/embeddedboys/Pico_DM_1P5623
       icon: external
       variant: minimal
   image:
-    alt: Pico DM 1P5623 Development Board
-    file: /src/assets/product-photo.webp
+    alt: Illustration of a 1P5623 display module showing an LVGL interface
+    file: /src/assets/display-illustration.svg
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import ProductSpecs from '../../../components/ProductSpecs.astro';
+
+<ProductSpecs locale="en" />
+
+## Start here
+
+<CardGrid>
+  <LinkCard title="Set up your hardware and tools" href="get-started/preparation/" description="Check what you need and install the toolchain and Pico SDK on Ubuntu or Debian." />
+  <LinkCard title="Choose an example project" href="get-started/select-project/" description="Start with the LCD driver template or use an LVGL demo as a starting point." />
+  <LinkCard title="LCD driver template" href="https://github.com/embeddedboys/pico_dm_1p5623_template" description="Read the display initialization and refresh code built on the Pico C SDK." />
+  <LinkCard title="Hardware overview" href="get-started/introduction/" description="Review the display and RP2040 specifications before choosing a Pico board." />
+</CardGrid>
 
 ## Features
 
-<CardGrid stagger>
-	<Card title="RP2040 Raspberry Pi Pico" icon="pencil">
-		Dual-core ARM Cortex M0+ processor
-	</Card>
-	<Card title="420MHz Overclocking" icon="pencil">
-		Powerful performance
-	</Card>
-	<Card title="PIO LCD Driver" icon="pencil">
-		Flexible display driver solution
-	</Card>
-	<Card title="Resistive/Capacitive Touchscreen" icon="pencil">
-		Multiple touch options
-	</Card>
-	<Card title="LVGL Embedded GUI Library" icon="pencil">
-		Rich graphical interface components
-	</Card>
-	<Card title="Open Source Hardware/Software" icon="pencil">
-		Completely open design
-	</Card>
-	<Card title="FreeRTOS SMP Dual-core LVGL" icon="pencil">
-		Real-time operating system support
-	</Card>
-	<Card title="Complete Developer Documentation" icon="pencil">
-		Detailed development guide
-	</Card>
-</CardGrid>
+- **Display driver:** Pico's PIO drives the parallel 8080 LCD. The base template handles display initialization and refresh so you can port a graphics library.
+- **Pico not included:** The default kit does not include a Raspberry Pi Pico. Check which board and accessories you need.
